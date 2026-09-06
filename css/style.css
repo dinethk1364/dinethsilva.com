@@ -437,7 +437,7 @@ code {
 
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: 1fr; }
-  .about-photo { max-width: 190px; margin: 0 auto; }
+  .about-photo { max-width: 160px; margin: 0 auto; }
   .about-photo .about-cta { font-size: 12px; padding: 10px 16px; }
 }
 
