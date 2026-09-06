@@ -623,7 +623,7 @@ code {
 
 .article-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -666,7 +666,7 @@ code {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -983,13 +983,13 @@ code {
   left: 50%;
   top: -1px;
   transform: translateX(-50%);
-  width: 60px;
+  width: 100%;
   height: 3px;
   border-radius: 2px;
   background: var(--accent);
 }
 
-.footer-bottom p { margin: 0 0 6px; color: var(--text-soft); font-size: 13px; }
+.footer-bottom p { margin: 0 0 -15px; color: var(--text-soft); font-size: 13px; }
 .footer-built { font-family: var(--mono); font-size: 12px !important; }
 
 /* terminal window — docks small bottom-right on desktop by default, expands on maximize.
@@ -1123,14 +1123,28 @@ code {
 
 .terminal-modal.state-minimized .terminal-fab-icon { display: flex; }
 
-/* hide the floating terminal (docked pill / minimized bubble) once the footer scrolls
-   into view, so it never sits on top of footer content — the centered maximized
-   dialog is left alone since it isn't anchored to that corner */
-.terminal-modal.near-footer.state-docked .terminal-window,
-.terminal-modal.near-footer.state-minimized .terminal-window {
-  opacity: 0;
-  transform: translateY(20px) scale(0.9);
-  pointer-events: none;
+/* once the footer scrolls into view, shrink the docked panel down into the
+   same small round button used for the minimized state (instead of hiding
+   it), so it never sits on top of footer content but stays reachable —
+   the centered maximized dialog is left alone since it isn't anchored to
+   that corner */
+.terminal-modal.near-footer.state-docked .terminal-window {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border-color: var(--term-orange, #E3A458);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+}
+
+.terminal-modal.near-footer.state-docked .terminal-titlebar,
+.terminal-modal.near-footer.state-docked .terminal-body,
+.terminal-modal.near-footer.state-docked .terminal-inputrow,
+.terminal-modal.near-footer.state-docked .terminal-quickrow {
+  display: none;
+}
+
+.terminal-modal.near-footer.state-docked .terminal-fab-icon {
+  display: flex;
 }
 
 /* on small screens, the docked panel becomes a compact button too, so it never blocks content */
@@ -1399,4 +1413,139 @@ code {
 
 @media (max-width: 480px) {
   .terminal-modal.state-maximized .terminal-window { width: min(680px, 94vw); height: min(480px, 74vh); }
+}
+
+/* ================= View More / Read more links ================= */
+
+.section-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.project-card-foot { margin-top: 4px; }
+
+.project-readmore {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-card:hover .project-readmore,
+.project-readmore:hover { color: var(--accent); }
+
+/* ================= Page intro (projects.html / articles.html) ================= */
+
+.page-hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 120px 32px 32px;
+}
+
+.page-hero .section-title { font-size: 34px; }
+.page-hero .section-sub { margin-bottom: 0; }
+
+/* ================= Detail pages (single project / single article) ================= */
+
+.detail-page { padding-top: 112px; max-width: 760px; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-soft);
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: color 0.15s ease;
+}
+
+.back-link:hover { color: var(--accent); }
+
+.detail-head { margin-bottom: 32px; }
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.detail-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  margin: 0 0 14px;
+  line-height: 1.25;
+}
+
+.detail-dek {
+  color: var(--text-soft);
+  font-size: 15.5px;
+  margin: 0 0 16px;
+}
+
+.detail-body {
+  font-size: 15.5px;
+  color: var(--text);
+}
+
+.detail-body h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  margin: 34px 0 12px;
+}
+
+.detail-body p { margin: 0 0 16px; color: var(--text-soft); }
+.detail-body ul { margin: 0 0 16px; padding-left: 20px; color: var(--text-soft); }
+.detail-body li { margin-bottom: 8px; }
+
+.detail-body strong { color: var(--text); }
+
+.detail-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0 8px;
+}
+
+.detail-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.detail-nav-link {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-soft);
+  text-decoration: none;
+  max-width: 48%;
+  transition: color 0.15s ease;
+}
+
+.detail-nav-link:hover { color: var(--accent); }
+.detail-nav-link.next { text-align: right; margin-left: auto; }
+
+@media (max-width: 600px) {
+  .detail-title { font-size: 26px; }
+  .page-hero { padding-top: 100px; }
+}
+
+/* project/article grids: 3 per row, fewer on smaller screens */
+@media (max-width: 900px) {
+  .project-grid, .article-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .project-grid, .article-grid { grid-template-columns: 1fr; }
 }

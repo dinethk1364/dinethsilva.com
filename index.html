@@ -155,14 +155,34 @@
     </div>
     <div class="project-grid" id="projectGrid">
 
-      <article class="project-card tilt-card" data-tags="c">
+      <article class="project-card tilt-card" data-tags="wasm systems web">
         <div class="project-card-head">
-          <h3>Monopoly-LK</h3>
-          <span class="status-chip">Completed</span>
+          <h3>Web GNU Terminal</h3>
+          <span class="status-chip status-chip-completed">Completed</span>
         </div>
-        <p>A Monopoly-style board game simulation written in C — board state,
-        player turns, and rule enforcement built from scratch.</p>
-        <div class="tag-row"><span>C</span><span>Simulation</span></div>
+        <p>A fully client-side x86 Linux emulator and terminal running in the browser using WebAssembly (v86) and Xterm.js — no backend server required.</p>
+        <div class="tag-row">
+          <span>WebAssembly</span>
+          <span>Linux</span>
+          <span>v86</span>
+          <span>Xterm.js</span>
+        </div>
+        <a href="projects/gnu-terminal.html" class="project-readmore">Read more →</a>
+      </article>
+
+      <article class="project-card tilt-card" data-tags="audio web frontend">
+        <div class="project-card-head">
+          <h3>PulseWave — Web Synthesizer</h3>
+          <span class="status-chip status-chip-completed">Completed</span>
+        </div>
+        <p>A modular software synthesizer built with the Web Audio API featuring custom polyphonic oscillators, ADSR filters, and real-time Web MIDI hardware support.</p>
+        <div class="tag-row">
+          <span>Web Audio API</span>
+          <span>Web MIDI</span>
+          <span>TypeScript</span>
+          <span>DSP</span>
+        </div>
+        <a href="projects/pulse-wave.html" class="project-readmore">Read more →</a>
       </article>
 
       <article class="project-card tilt-card" data-tags="web">
@@ -173,18 +193,38 @@
         <p>A front-end storefront with product listings, a working cart, and
         interactive pages — no framework, just HTML, CSS, and JavaScript.</p>
         <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a href="projects/ecommerce-site.html" class="project-readmore">Read more →</a>
       </article>
 
-      <article class="project-card tilt-card" data-tags="web">
+      <article class="project-card tilt-card" data-tags="webrtc p2p security">
         <div class="project-card-head">
-          <h3>Your next project</h3>
-          <span class="status-chip status-chip-progress">In progress</span>
+          <h3>DirectDrop — P2P File Tunnel</h3>
+          <span class="status-chip status-chip-completed">Completed</span>
         </div>
-        <p>Duplicate this card for each project you add — swap the title,
-        description, tags, and status.</p>
-        <div class="tag-row"><span>Tag</span></div>
+        <p>A decentralized file-sharing platform facilitating direct browser-to-browser transfers using WebRTC data channels with client-side AES-GCM encryption.</p>
+        <div class="tag-row">
+          <span>WebRTC</span>
+          <span>Web Crypto</span>
+          <span>Peer-to-Peer</span>
+          <span>Node.js</span>
+        </div>
+        <a href="projects/direct-drop.html" class="project-readmore">Read more →</a>
       </article>
 
+      <article class="project-card tilt-card" data-tags="c">
+        <div class="project-card-head">
+          <h3>Monopoly-LK</h3>
+          <span class="status-chip">Completed</span>
+        </div>
+        <p>A Monopoly-style board game simulation written in C — board state,
+        player turns, and rule enforcement built from scratch.</p>
+        <div class="tag-row"><span>C</span><span>Simulation</span></div>
+        <a href="projects/monopoly-lk.html" class="project-readmore">Read more →</a>
+      </article>
+
+    </div>
+    <div class="section-more">
+      <a href="projects.html" class="btn btn-ghost magnetic">View more projects →</a>
     </div>
   </section>
 
@@ -193,27 +233,30 @@
     <p class="section-sub">Notes on things I'm learning and building.</p>
     <div class="article-grid">
 
-      <a href="#" class="article-card">
-        <span class="article-date">Coming soon</span>
+      <a href="articles/building-monopoly-lk-in-c.html" class="article-card">
+        <span class="article-date">Draft</span>
         <h3>Building Monopoly-LK in C</h3>
         <p>A walkthrough of how the board, turns, and rule enforcement came together in a from-scratch C simulation.</p>
         <span class="article-readmore">Read more →</span>
       </a>
 
-      <a href="#" class="article-card">
-        <span class="article-date">Coming soon</span>
+      <a href="articles/no-framework-no-problem.html" class="article-card">
+        <span class="article-date">Draft</span>
         <h3>No framework, no problem</h3>
         <p>Notes on building a working storefront cart and product pages with plain HTML, CSS, and JavaScript.</p>
         <span class="article-readmore">Read more →</span>
       </a>
 
-      <a href="#" class="article-card">
-        <span class="article-date">Coming soon</span>
+      <a href="articles/whats-next.html" class="article-card">
+        <span class="article-date">Ongoing</span>
         <h3>What I'm learning next</h3>
         <p>A running log of coursework, side projects, and tools I'm picking up as a CS undergraduate.</p>
         <span class="article-readmore">Read more →</span>
       </a>
 
+    </div>
+    <div class="section-more">
+      <a href="articles.html" class="btn btn-ghost magnetic">View more articles →</a>
     </div>
   </section>
 
@@ -336,7 +379,6 @@
   <div class="footer-bottom">
     <div class="footer-rule"></div>
     <p>© <span id="year"></span> Dineth Kaveeshwara De Silva. All rights reserved.</p>
-    <p class="footer-built">Built with HTML, CSS &amp; JavaScript.</p>
   </div>
 </div>
 </footer>

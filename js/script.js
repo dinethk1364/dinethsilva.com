@@ -234,7 +234,7 @@ function typeLoop() {
   }
   setTimeout(typeLoop, deleting ? 40 : 70);
 }
-typeLoop();
+if (roleText) typeLoop();
 
 /* ---------- Popup terminal ---------- */
 const terminalModal = document.getElementById('terminalModal');
@@ -1500,31 +1500,36 @@ backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 's
 const contactForm = document.getElementById('contactForm');
 const formNote = document.getElementById('formNote');
 
-contactForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('cName').value.trim();
-  const email = document.getElementById('cEmail').value.trim();
-  const message = document.getElementById('cMessage').value.trim();
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const message = document.getElementById('cMessage').value.trim();
 
-  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
-  const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-  window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${mailBody}`;
-  formNote.textContent = 'Opening your email app...';
-});
+    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+    const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${mailBody}`;
+    formNote.textContent = 'Opening your email app...';
+  });
+}
 
 /* ---------- Copy email ---------- */
 const copyEmailBtn = document.getElementById('copyEmail');
-copyEmailBtn.addEventListener('click', () => {
-  const email = 'youremail@example.com';
-  navigator.clipboard.writeText(email).then(() => {
-    const original = copyEmailBtn.innerHTML;
-    copyEmailBtn.innerHTML = `${email} <span class="copy-hint">copied!</span>`;
-    setTimeout(() => { copyEmailBtn.innerHTML = original; }, 1500);
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', () => {
+    const email = 'youremail@example.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const original = copyEmailBtn.innerHTML;
+      copyEmailBtn.innerHTML = `${email} <span class="copy-hint">copied!</span>`;
+      setTimeout(() => { copyEmailBtn.innerHTML = original; }, 1500);
+    });
   });
-});
+}
 
 /* ---------- Footer year ---------- */
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ---------- Hide the floating terminal near the footer, so it doesn't sit on top of it ---------- */
 const siteFooterEl = document.getElementById('siteFooter');
