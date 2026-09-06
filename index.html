@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dineth — Computer Science Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+<button id="themeToggle" class="theme-toggle" aria-label="Toggle light and dark theme">
+  <span class="theme-icon" id="themeIcon">☀</span>
+</button>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand magnetic">Dineth <span class="nav-dot">Silva</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" data-nav="top" class="magnetic">Home</a>
+      <a href="#about" data-nav="about" class="magnetic">About</a>
+      <a href="#skills" data-nav="skills" class="magnetic">Skills</a>
+      <a href="#projects" data-nav="projects" class="magnetic">Projects</a>
+      <a href="#articles" data-nav="articles" class="magnetic">Articles</a>
+      <a href="#experience" data-nav="experience" class="magnetic">Experience</a>
+      <a href="#contact" data-nav="contact" class="magnetic">Contact</a>
+      <button class="nav-terminal-btn magnetic" data-action="open-terminal">Terminal</button>
+    </nav>
+    <button class="nav-hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<main>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <p class="hero-kicker">Hi, I'm</p>
+        <h1 class="hero-title">Dineth Kaveeshwara De Silva</h1>
+        <p class="hero-sub">Undergraduate @ University of Colombo School of Computing</p>
+        <p class="hero-role">
+          <span id="rolePrefix">Building </span><span id="roleText" class="role-text"></span><span class="role-cursor">|</span>
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary magnetic" data-action="open-terminal">Open terminal</button>
+          <a href="#contact" class="btn btn-ghost magnetic">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-visual hero-cloud reveal" id="heroCloud" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="about" class="section reveal">
+    <div class="about-head">
+      <h2 class="section-title">About <span class="accent-text">Me</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo">
+        <div class="about-photo-frame" id="aboutPhotoFrame">
+          <img src="imgs/profile.jpg" alt="Dineth Kaveeshwara De Silva" onerror="this.closest('.about-photo-frame').classList.add('img-missing')">
+        </div>
+        <a href="#projects" class="btn btn-primary magnetic about-cta">View My Work</a>
+      </div>
+      <div class="about-copy">
+        <p class="about-kicker">Who am I?</p>
+        <div class="about-card">
+          <p>I'm a first-year Computer Science undergraduate at the University of Colombo School of Computing (UCSC), driven to explore technology to solve real-world problems. Currently exploring Full-Stack Development, Linux environments, Cloud Engineering, and modern software workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section reveal">
+    <div class="skills-head">
+      <span class="skills-eyebrow">Technical Expertise</span>
+      <h2 class="section-title">My Technical Skills</h2>
+      <p class="section-sub">An overview of the skills and technologies I work with.</p>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-category-card">
+        <h3>Languages</h3>
+        <div class="skill-category-rule"></div>
+        <ul class="skill-item-list">
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" loading="lazy"></span>Java</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy"></span>JavaScript</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy"></span>Python</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" loading="lazy"></span>C</li>
+        </ul>
+      </div>
+
+      <div class="skill-category-card">
+        <h3>Frameworks &amp; Libraries</h3>
+        <div class="skill-category-rule"></div>
+        <ul class="skill-item-list">
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" loading="lazy"></span>React.js</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy"></span>Next.js</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot" loading="lazy"></span>Spring Boot</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy"></span>Node.js (Express.js)</li>
+        </ul>
+      </div>
+
+      <div class="skill-category-card">
+        <h3>Cloud &amp; Version Control</h3>
+        <div class="skill-category-rule"></div>
+        <ul class="skill-item-list">
+          <li class="skill-item"><span class="skill-icon"><img src="imgs/awsicon.png" alt="AWS" loading="lazy"></span>AWS</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" loading="lazy"></span>Azure</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy"></span>Git</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" loading="lazy"></span>GitHub</li>
+        </ul>
+      </div>
+
+      <div class="skill-category-card">
+        <h3>DevOps Tools</h3>
+        <div class="skill-category-rule"></div>
+        <ul class="skill-item-list">
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" loading="lazy"></span>GitHub Actions</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" loading="lazy"></span>Docker</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" loading="lazy"></span>Kubernetes</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins" loading="lazy"></span>Jenkins</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/argocd/argocd-original.svg" alt="Argo CD" loading="lazy"></span>Argo CD</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="Terraform" loading="lazy"></span>Terraform</li>
+        </ul>
+      </div>
+
+      <div class="skill-category-card">
+        <h3>Databases</h3>
+        <div class="skill-category-rule"></div>
+        <ul class="skill-item-list">
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy"></span>PostgreSQL</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy"></span>MySQL</li>
+          <li class="skill-item"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy"></span>MongoDB</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="section reveal">
+    <h2 class="section-title">Projects</h2>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="c">C</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+    </div>
+    <div class="project-grid" id="projectGrid">
+
+      <article class="project-card tilt-card" data-tags="c">
+        <div class="project-card-head">
+          <h3>Monopoly-LK</h3>
+          <span class="status-chip">Completed</span>
+        </div>
+        <p>A Monopoly-style board game simulation written in C — board state,
+        player turns, and rule enforcement built from scratch.</p>
+        <div class="tag-row"><span>C</span><span>Simulation</span></div>
+      </article>
+
+      <article class="project-card tilt-card" data-tags="web">
+        <div class="project-card-head">
+          <h3>E-commerce site</h3>
+          <span class="status-chip">Completed</span>
+        </div>
+        <p>A front-end storefront with product listings, a working cart, and
+        interactive pages — no framework, just HTML, CSS, and JavaScript.</p>
+        <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </article>
+
+      <article class="project-card tilt-card" data-tags="web">
+        <div class="project-card-head">
+          <h3>Your next project</h3>
+          <span class="status-chip status-chip-progress">In progress</span>
+        </div>
+        <p>Duplicate this card for each project you add — swap the title,
+        description, tags, and status.</p>
+        <div class="tag-row"><span>Tag</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="articles" class="section reveal">
+    <h2 class="section-title">Articles</h2>
+    <p class="section-sub">Notes on things I'm learning and building.</p>
+    <div class="article-grid">
+
+      <a href="#" class="article-card">
+        <span class="article-date">Coming soon</span>
+        <h3>Building Monopoly-LK in C</h3>
+        <p>A walkthrough of how the board, turns, and rule enforcement came together in a from-scratch C simulation.</p>
+        <span class="article-readmore">Read more →</span>
+      </a>
+
+      <a href="#" class="article-card">
+        <span class="article-date">Coming soon</span>
+        <h3>No framework, no problem</h3>
+        <p>Notes on building a working storefront cart and product pages with plain HTML, CSS, and JavaScript.</p>
+        <span class="article-readmore">Read more →</span>
+      </a>
+
+      <a href="#" class="article-card">
+        <span class="article-date">Coming soon</span>
+        <h3>What I'm learning next</h3>
+        <p>A running log of coursework, side projects, and tools I'm picking up as a CS undergraduate.</p>
+        <span class="article-readmore">Read more →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="experience" class="section reveal">
+    <h2 class="section-title">Experience &amp; Education</h2>
+    <ol class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-year">2024 — present</div>
+        <div class="timeline-body">
+          <h3>BSc in Computer Science</h3>
+          <p>Your university. Coursework in software engineering, digital
+          electronics, discrete mathematics, and linear algebra.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="contact" class="section reveal">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Open to internships and collaboration.</p>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form">
+        <div class="form-row">
+          <label for="cName">Name</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div class="form-row">
+          <label for="cEmail">Your email</label>
+          <input type="email" id="cEmail" required>
+        </div>
+        <div class="form-row">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary magnetic">Send message</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+
+      <div class="contact-links">
+        <button class="link-btn magnetic" id="copyEmail">youremail@example.com <span class="copy-hint">click to copy</span></button>
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="magnetic">github.com/yourusername</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="magnetic">linkedin.com/in/yourusername</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button id="backToTop" class="back-to-top magnetic" aria-label="Back to top">↑</button>
+
+<footer class="site-footer" id="siteFooter">
+<div class="footer-inner">
+  <div class="footer-top">
+
+    <div class="footer-card footer-profile">
+      <div class="footer-profile-head">
+        <span class="footer-avatar">D</span>
+        <h3><strong>Dineth</strong> <span class="text-soft">De Silva</span></h3>
+      </div>
+      <p class="footer-tagline">Building full-stack software and exploring cloud &amp; DevOps practices along the way.</p>
+      <div class="footer-social-row">
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="footer-social-btn magnetic" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="footer-social-btn magnetic" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="mailto:youremail@example.com" class="footer-social-btn magnetic" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-card footer-touch">
+      <h3 class="footer-touch-title">Get In Touch</h3>
+      <a href="mailto:youremail@example.com" class="footer-touch-row magnetic">
+        <span class="footer-touch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>
+        </span>
+        youremail@example.com
+      </a>
+      <a href="tel:+947XXXXXXXX" class="footer-touch-row magnetic">
+        <span class="footer-touch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </span>
+        +94 7X XXX XXXX
+      </a>
+      <div class="footer-touch-row footer-touch-static">
+        <span class="footer-touch-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </span>
+        Colombo, Sri Lanka
+      </div>
+      <a href="mailto:youremail@example.com?subject=CV%20Request" class="btn btn-ghost magnetic footer-cv-btn">Request CV</a>
+    </div>
+
+    <div class="footer-card footer-links">
+      <div class="footer-link-group">
+        <h4>Navigate</h4>
+        <a href="#about" class="magnetic">About</a>
+        <a href="#projects" class="magnetic">Projects</a>
+        <a href="#articles" class="magnetic">Articles</a>
+        <a href="#contact" class="magnetic">Contact</a>
+      </div>
+      <div class="footer-link-group">
+        <h4>Connect</h4>
+        <a href="mailto:youremail@example.com" class="magnetic">Email ↗</a>
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="magnetic">GitHub ↗</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="magnetic">LinkedIn ↗</a>
+      </div>
+      <div class="footer-link-group">
+        <h4>Resources</h4>
+        <a href="mailto:youremail@example.com?subject=CV%20Request" class="magnetic">Resume ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-rule"></div>
+    <p>© <span id="year"></span> Dineth Kaveeshwara De Silva. All rights reserved.</p>
+    <p class="footer-built">Built with HTML, CSS &amp; JavaScript.</p>
+  </div>
+</div>
+</footer>
+
+<!-- Popup terminal -->
+<div class="terminal-modal state-docked" id="terminalModal" aria-hidden="false">
+  <div class="terminal-modal-backdrop" data-action="dismiss-terminal"></div>
+  <div class="terminal-window" role="dialog" aria-label="Interactive terminal">
+    <button class="terminal-fab-icon" data-action="open-terminal" aria-label="Open terminal">&gt;_</button>
+    <div class="terminal-titlebar">
+      <span class="terminal-title">~:zsh-Terminal</span>
+      <div class="win-controls">
+        <button class="win-btn win-min" data-action="minimize-terminal" title="Minimize" aria-label="Minimize terminal">&#8211;</button>
+        <button class="win-btn win-max" data-action="maximize-terminal" title="Maximize" aria-label="Maximize terminal">&#9633;</button>
+        <button class="win-btn win-close" data-action="close-terminal" title="Close" aria-label="Close terminal">&times;</button>
+      </div>
+    </div>
+    <div class="terminal-body" id="terminalBody" tabindex="0">
+      <div class="terminal-line">Welcome. Type <span class="cmd">help</span> to see available commands.</div>
+      <div class="terminal-inputrow" id="terminalInputRow">
+        <span class="prompt"><span class="prompt-user">dinethsilva</span><span class="prompt-sep">@</span><span class="prompt-user">web</span><span class="prompt-sep">:</span><span class="prompt-dir">~</span><span class="prompt-sep">$</span></span>
+        <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+      </div>
+    </div>
+    <div class="terminal-quickrow">
+      <button data-cmd="help">help</button>
+      <button data-cmd="skills">skills</button>
+      <button data-cmd="projects">projects</button>
+      <button data-cmd="experience">experience</button>
+      <button data-cmd="contact">contact</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
