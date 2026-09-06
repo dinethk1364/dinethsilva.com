@@ -238,6 +238,8 @@ typeLoop();
 
 /* ---------- Popup terminal ---------- */
 const terminalModal = document.getElementById('terminalModal');
+const terminalWindowEl = document.querySelector('.terminal-window');
+const terminalTitlebar = document.querySelector('.terminal-titlebar');
 const terminalBody = document.getElementById('terminalBody');
 const terminalInput = document.getElementById('terminalInput');
 const terminalInputRow = document.getElementById('terminalInputRow');
@@ -255,12 +257,65 @@ function setTerminalState(state) {
   terminalModal.classList.add(`state-${state}`);
   terminalModal.setAttribute('aria-hidden', state === 'closed' ? 'true' : 'false');
   if (state === 'maximized') setTimeout(() => terminalInput.focus(), 260);
+  // Any manual drag position only applies to the current docked/maximized
+  // window — switching state (minimize, close, re-maximize) goes back to
+  // that state's normal CSS-driven position instead of reopening wherever
+  // it was last dragged to.
+  terminalWindowEl.style.left = '';
+  terminalWindowEl.style.top = '';
+  terminalWindowEl.style.right = '';
+  terminalWindowEl.style.bottom = '';
+  terminalWindowEl.style.transform = '';
 }
 
 function openTerminal() { setTerminalState('maximized'); }
 function closeTerminal() { setTerminalState('closed'); }
 function minimizeTerminal() { setTerminalState('minimized'); }
 function restoreDocked() { setTerminalState('docked'); }
+
+/* ---- drag the window by its titlebar (docked and maximized states only —
+   the minimized state is just a small round button, dragging it isn't useful) ---- */
+(function enableTerminalDrag() {
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  terminalTitlebar.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.win-btn')) return; // don't start a drag from the min/max/close buttons
+    if (!terminalModal.classList.contains('state-docked') && !terminalModal.classList.contains('state-maximized')) return;
+    const rect = terminalWindowEl.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    dragging = true;
+    terminalWindowEl.classList.add('dragging');
+    // switch from whatever anchor (right/bottom docked, or centered transform
+    // maximized) to an explicit left/top so the pointer can drive it directly
+    terminalWindowEl.style.left = `${rect.left}px`;
+    terminalWindowEl.style.top = `${rect.top}px`;
+    terminalWindowEl.style.right = 'auto';
+    terminalWindowEl.style.bottom = 'auto';
+    terminalWindowEl.style.transform = 'none';
+    terminalTitlebar.setPointerCapture(e.pointerId);
+  });
+
+  terminalTitlebar.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const rect = terminalWindowEl.getBoundingClientRect();
+    const newLeft = Math.max(4, Math.min(window.innerWidth - rect.width - 4, e.clientX - offsetX));
+    const newTop = Math.max(4, Math.min(window.innerHeight - rect.height - 4, e.clientY - offsetY));
+    terminalWindowEl.style.left = `${newLeft}px`;
+    terminalWindowEl.style.top = `${newTop}px`;
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    terminalWindowEl.classList.remove('dragging');
+    try { terminalTitlebar.releasePointerCapture(e.pointerId); } catch (_) { /* already released */ }
+  }
+  terminalTitlebar.addEventListener('pointerup', endDrag);
+  terminalTitlebar.addEventListener('pointercancel', endDrag);
+})();
 function toggleMaximize() {
   const isMaximized = terminalModal.classList.contains('state-maximized');
   setTerminalState(isMaximized ? 'docked' : 'maximized');
@@ -1028,7 +1083,6 @@ const vimMode = document.getElementById('vimMode');
 const vimFilename = document.getElementById('vimFilename');
 const vimCmdline = document.getElementById('vimCmdline');
 const vimStatusTop = document.getElementById('vimStatusTop');
-const terminalWindowEl = document.querySelector('.terminal-window');
 const vimEditorWrap = document.querySelector('.vim-editor-wrap');
 let vimState = null;
 

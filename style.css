@@ -34,7 +34,7 @@ body[data-theme="dark"] {
 }
 
 body[data-theme="light"] {
-  --bg: #e7e8df;
+  --bg: #f0f0f0;
   --bg-raised: #FFFFFF;
   --text: #17181C;
   --text-soft: #63656F;
@@ -1155,6 +1155,12 @@ code {
   .terminal-modal.state-docked .terminal-fab-icon { display: flex; }
 }
 
+.terminal-window.dragging {
+  transition: none !important;
+  cursor: grabbing;
+  user-select: none;
+}
+
 .terminal-titlebar {
   display: flex;
   align-items: center;
@@ -1164,6 +1170,8 @@ code {
   background: var(--term-titlebar);
   border-bottom: 1px solid var(--term-border);
   flex: none;
+  cursor: grab;
+  touch-action: none;
 }
 
 .terminal-title { font-family: var(--sans); font-size: 12px; color: #A9ABB3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1233,10 +1241,9 @@ code {
 
 .prompt { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; color: var(--term-green); font-weight: 700; }
 .prompt-py { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; color: var(--accent); font-weight: 700; }
-.prompt-user { color: inherit; font-weight: inherit; font-size: inherit; font-family: inherit; }
+.prompt-user, .prompt-dir { color: inherit; font-weight: inherit; font-size: inherit; font-family: inherit; }
 
 .prompt-sep{ color: #4C8BF0; font-weight: inherit; font-size: inherit; font-family: inherit; }
-.prompt-dir{ color: #4C8BF0; font-weight: inherit; font-size: inherit; font-family: inherit; }
 
 .terminal-input {
   flex: 1;
