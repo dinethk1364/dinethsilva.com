@@ -412,12 +412,12 @@ const commands = {
 
   whoami: () => 'visitor — but you\'re here to learn about Dineth, a Computer Science student.',
   about: () => 'First-year Computer Science undergraduate at the University of Colombo School of Computing (UCSC). Exploring Full-Stack Development, Linux environments, Cloud Engineering, and modern software workflows.',
-  skills: () => 'Languages: C, JavaScript, Python, HTML/CSS\nCoursework: software engineering, digital electronics, discrete mathematics, linear algebra\nTools: Git, GitHub, VS Code',
-  projects: () => '1. Monopoly-LK — Monopoly-style simulation in C\n2. E-commerce site — HTML/CSS/JS storefront\nType "goto projects" to see the full section.',
-  experience: () => 'BSc in Computer Science, your university (2024 — present).\nType "goto experience" for the full timeline.',
-  contact: () => 'Email: youremail@example.com\nType "goto contact" to use the contact form.',
-  cv: () => 'CV requests: email youremail@example.com with the subject "CV request".',
-  social: () => 'GitHub: github.com/yourusername\nLinkedIn: linkedin.com/in/yourusername',
+  // skills: () => 'Languages: C, JavaScript, Python, HTML/CSS\nCoursework: software engineering, digital electronics, discrete mathematics, linear algebra\nTools: Git, GitHub, VS Code',
+  projects: () => '1. Web GNU Terminal\n2. PulseWave — Web Synthesizer\n3.E-commerce site\nDirectDrop — P2P File Tunnel\nType "goto projects" to see the full section.',
+  experience: () => 'BSc in Computer Science, University of Colombo School of Computing (2026 — present).\nType "goto experience" for the full timeline.',
+  contact: () => 'Email: contact@dinethsilva.com\nType "goto contact" to use the contact form.',
+  cv: () => 'CV requests: email contact@dinethsilva.com with the subject "CV request".',
+  social: () => 'GitHub: github.com/dinethk1364\nLinkedIn: linkedin.com/in/dineth-kaveeshwara-16a0a11b2',
   blog: () => 'No articles published yet — check back soon.',
   articles: () => 'No articles published yet — check back soon.\nType "goto articles" to see the section.',
   neofetch: () => `dinethsilva@web
@@ -1509,7 +1509,7 @@ if (contactForm) {
 
     const subject = encodeURIComponent(`Portfolio contact from ${name}`);
     const mailBody = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${mailBody}`;
+    window.location.href = `mailto:contact@dinethsilva.com?subject=${subject}&body=${mailBody}`;
     formNote.textContent = 'Opening your email app...';
   });
 }
@@ -1518,7 +1518,7 @@ if (contactForm) {
 const copyEmailBtn = document.getElementById('copyEmail');
 if (copyEmailBtn) {
   copyEmailBtn.addEventListener('click', () => {
-    const email = 'youremail@example.com';
+    const email = 'contact@dinethsilva.com';
     navigator.clipboard.writeText(email).then(() => {
       const original = copyEmailBtn.innerHTML;
       copyEmailBtn.innerHTML = `${email} <span class="copy-hint">copied!</span>`;
