@@ -357,8 +357,20 @@
     <div class="terminal-body" id="terminalBody" tabindex="0">
       <div class="terminal-line">Welcome. Type <span class="cmd">help</span> to see available commands.</div>
       <div class="terminal-inputrow" id="terminalInputRow">
-        <span class="prompt"><span class="prompt-user">dinethsilva</span><span class="prompt-sep">@</span><span class="prompt-user">web</span><span class="prompt-sep">:</span><span class="prompt-dir">~</span><span class="prompt-sep">$</span></span>
+        <span class="prompt" id="terminalPrompt"><span class="prompt-user">dinethsilva</span><span class="prompt-user">@</span><span class="prompt-user">web</span><span class="prompt-sep">:</span><span class="prompt-dir">~</span><span class="prompt-sep">$</span></span>
         <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+      </div>
+    </div>
+    <div class="vim-overlay" id="vimOverlay">
+      <div class="vim-status-top" id="vimStatusTop"></div>
+      <div class="vim-editor-wrap">
+        <pre class="vim-highlight" id="vimHighlight" aria-hidden="true"><code id="vimHighlightCode"></code></pre>
+        <textarea id="vimTextarea" class="vim-textarea" spellcheck="false" readonly></textarea>
+      </div>
+      <div class="vim-status-bottom">
+        <span id="vimMode">-- NORMAL --</span>
+        <span id="vimFilename"></span>
+        <span id="vimCmdline"></span>
       </div>
     </div>
     <div class="terminal-quickrow">

@@ -152,8 +152,9 @@ a { color: inherit; }
 .nav-brand {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 30px;
+  font-size: clamp(18px, 3.2vw, 30px);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-dot { color: var(--accent); }
@@ -161,9 +162,9 @@ a { color: inherit; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(10px, 1.6vw, 22px);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: clamp(11px, 1.3vw, 13px);
 }
 
 .nav-links a, .nav-terminal-btn {
@@ -177,7 +178,7 @@ a { color: inherit; }
   border-left: none;
   border-right: none;
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: clamp(12px, 1.4vw, 15px);
 }
 
 .nav-links a:hover,
@@ -305,7 +306,7 @@ a { color: inherit; }
 
 .hero-kicker {
   font-family: var(--serif);
-  font-size: 40px;
+  font-size: clamp(22px, 4.5vw, 40px);
   font-weight: 500;
   color: var(--accent);
   margin: 0 0 10px;
@@ -839,7 +840,7 @@ code {
 
 @media (max-width: 700px) {
   .footer-top { grid-template-columns: 1fr; }
-  .footer-links { grid-column: auto; display: none; }
+  .footer-links { grid-column: auto; }
 }
 
 .footer-card {
@@ -930,6 +931,13 @@ code {
 .footer-links {
   display: flex;
   gap: 28px;
+}
+
+/* placed after the base rule above on purpose — a rule with the same
+   specificity that comes later in the file wins, so the hide-on-mobile
+   rule has to live below the unconditional display:flex, not above it */
+@media (max-width: 700px) {
+  .footer-links { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -1224,7 +1232,11 @@ code {
 }
 
 .prompt { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; color: var(--term-green); font-weight: 700; }
-.prompt-user, .prompt-dir, .prompt-sep { color: inherit; font-weight: inherit; font-size: inherit; font-family: inherit; }
+.prompt-py { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; color: var(--accent); font-weight: 700; }
+.prompt-user { color: inherit; font-weight: inherit; font-size: inherit; font-family: inherit; }
+
+.prompt-sep{ color: #4C8BF0; font-weight: inherit; font-size: inherit; font-family: inherit; }
+.prompt-dir{ color: #4C8BF0; font-weight: inherit; font-size: inherit; font-family: inherit; }
 
 .terminal-input {
   flex: 1;
@@ -1263,6 +1275,120 @@ code {
 }
 
 .terminal-quickrow button:hover { color: var(--term-green); border-color: var(--term-green); opacity: 1; }
+
+/* vim overlay — sits in place of the terminal body while editing a file */
+
+.vim-overlay {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #0F1014;
+}
+
+.terminal-window.vim-active .terminal-body,
+.terminal-window.vim-active .terminal-quickrow {
+  display: none;
+}
+
+.terminal-window.vim-active .vim-overlay { display: flex; }
+
+.vim-status-top {
+  flex: none;
+  background: #1D2B3A;
+  color: #9FD3FF;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vim-editor-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #0F1014;
+}
+
+.vim-highlight,
+.vim-textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  tab-size: 4;
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+}
+
+.vim-highlight {
+  color: var(--term-fg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vim-highlight code {
+  font: inherit;
+  color: inherit;
+}
+
+.vim-textarea {
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--term-fg);
+  z-index: 2;
+}
+
+/* While actively typing, skip the highlighted-overlay layer entirely and
+   render real, visible text straight from the textarea. The overlay is a
+   separate DOM layer that gets rebuilt on every keystroke; under fast,
+   continuous typing its repaint can land a frame behind the textarea's own
+   (always-correct) native caret, making the last character look like it
+   landed "before" the cursor. There's nothing to desync if only one layer
+   is ever drawing text while you type. */
+.vim-editor-wrap.is-typing .vim-highlight {
+  visibility: hidden;
+}
+.vim-editor-wrap.is-typing .vim-textarea {
+  color: var(--term-fg);
+  -webkit-text-fill-color: var(--term-fg);
+}
+
+/* syntax token colors */
+.tok-kw  { color: #ff7ac6; }
+.tok-str { color: #9ece6a; }
+.tok-com { color: #6c7986; font-style: italic; }
+.tok-num { color: #ffb454; }
+.tok-pre { color: #b48bf2; }
+.tok-fn  { color: #7fd4ff; }
+
+.vim-status-bottom {
+  flex: none;
+  display: flex;
+  gap: 16px;
+  background: #1D2B3A;
+  color: #C9D1D9;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 12px;
+}
+
+#vimMode { color: var(--term-yellow); font-weight: 700; }
+#vimFilename { opacity: 0.8; }
+#vimCmdline { color: #fff; }
 
 @media (max-width: 480px) {
   .terminal-modal.state-maximized .terminal-window { width: min(680px, 94vw); height: min(480px, 74vh); }
