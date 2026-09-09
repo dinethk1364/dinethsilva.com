@@ -1240,10 +1240,6 @@ code {
 .footer-bottom p { margin: 0 0 -15px; color: var(--text-soft); font-size: 13px; }
 .footer-built { font-family: var(--mono); font-size: 12px !important; }
 
-/* terminal window — docks small bottom-right on desktop by default, expands on maximize.
-   Colors are the terminal's own palette (independent of the site's --accent), styled after
-   a real terminal emulator: near-black background, green prompt, colored window controls. */
-
 .terminal-modal {
   position: fixed;
   inset: 0;
@@ -1292,7 +1288,6 @@ code {
               opacity 0.2s ease, transform 0.28s cubic-bezier(.2,.8,.2,1);
 }
 
-/* default: small open panel docked bottom-right (desktop) */
 .terminal-modal.state-docked .terminal-window {
   right: 20px;
   bottom: 48px;
@@ -1305,7 +1300,6 @@ code {
   opacity: 1;
 }
 
-/* maximize toggle: large centered window */
 .terminal-modal.state-maximized .terminal-window {
   left: 50%;
   top: 50%;
@@ -1318,7 +1312,6 @@ code {
   border-radius: 18px;
 }
 
-/* minimize: collapses to a small round button, bottom-right */
 .terminal-modal.state-minimized .terminal-window {
   right: 20px;
   bottom: 24px;
@@ -1334,7 +1327,6 @@ code {
   box-shadow: 0 10px 26px rgba(0,0,0,0.35);
 }
 
-/* close: fully hidden — reopen via the "terminal" nav button or hero button */
 .terminal-modal.state-closed .terminal-window {
   right: 20px;
   bottom: 24px;
@@ -1371,11 +1363,6 @@ code {
 
 .terminal-modal.state-minimized .terminal-fab-icon { display: flex; }
 
-/* once the footer scrolls into view, shrink the docked panel down into the
-   same small round button used for the minimized state (instead of hiding
-   it), so it never sits on top of footer content but stays reachable —
-   the centered maximized dialog is left alone since it isn't anchored to
-   that corner */
 .terminal-modal.near-footer.state-docked .terminal-window {
   width: 54px;
   height: 54px;
@@ -1395,7 +1382,6 @@ code {
   display: flex;
 }
 
-/* on small screens, the docked panel becomes a compact button too, so it never blocks content */
 @media (max-width: 720px) {
   .terminal-modal.state-docked .terminal-window {
     right: 20px;
@@ -1488,8 +1474,6 @@ code {
 .terminal-body::-webkit-scrollbar { width: 8px; }
 .terminal-body::-webkit-scrollbar-thumb { background: #2A2C36; border-radius: 4px; }
 
-/* the live prompt now lives INSIDE the scrolling body, right after the last
-   output line — like a real terminal — instead of a separate bar underneath */
 .terminal-inputrow {
   display: flex;
   align-items: center;
@@ -1545,7 +1529,6 @@ code {
 
 .terminal-quickrow button:hover { color: var(--term-green); border-color: var(--term-green); opacity: 1; }
 
-/* vim overlay — sits in place of the terminal body while editing a file */
 
 .vim-overlay {
   display: none;
@@ -1621,13 +1604,6 @@ code {
   z-index: 2;
 }
 
-/* While actively typing, skip the highlighted-overlay layer entirely and
-   render real, visible text straight from the textarea. The overlay is a
-   separate DOM layer that gets rebuilt on every keystroke; under fast,
-   continuous typing its repaint can land a frame behind the textarea's own
-   (always-correct) native caret, making the last character look like it
-   landed "before" the cursor. There's nothing to desync if only one layer
-   is ever drawing text while you type. */
 .vim-editor-wrap.is-typing .vim-highlight {
   visibility: hidden;
 }
@@ -1663,8 +1639,6 @@ code {
   .terminal-modal.state-maximized .terminal-window { width: min(680px, 94vw); height: min(480px, 74vh); }
 }
 
-/* ================= View More / Read more links ================= */
-
 .section-more {
   display: flex;
   justify-content: center;
@@ -1686,8 +1660,6 @@ code {
 .project-card:hover .project-readmore,
 .project-readmore:hover { color: var(--accent); }
 
-/* ================= Page intro (projects.html / articles.html) ================= */
-
 .page-hero {
   max-width: var(--max);
   margin: 0 auto;
@@ -1696,8 +1668,6 @@ code {
 
 .page-hero .section-title { font-size: 34px; }
 .page-hero .section-sub { margin-bottom: 0; }
-
-/* ================= Detail pages (single project / single article) ================= */
 
 .detail-page { padding-top: 112px; max-width: 760px; }
 
@@ -1790,7 +1760,6 @@ code {
   .page-hero { padding-top: 100px; }
 }
 
-/* project/article grids: 3 per row, fewer on smaller screens */
 @media (max-width: 900px) {
   .project-grid, .article-grid { grid-template-columns: repeat(2, 1fr); }
 }

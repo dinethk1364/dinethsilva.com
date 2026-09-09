@@ -37,9 +37,9 @@ const particleCanvas = document.getElementById('particleCanvas');
 if (particleCanvas && fine && !reducedMotion) {
   const ctx = particleCanvas.getContext('2d');
   const LINK_DIST = 120;
-  const MAX_LINKS = 3; // cap connections per particle so it never tangles into a knot
+  const MAX_LINKS = 3; 
   const MOUSE_RADIUS = 170;
-  const DENSITY = 24000; // one particle per this many px^2 (fewer, calmer particles)
+  const DENSITY = 24000; 
   const MAX_PARTICLES = 55;
 
   let width, height, particles;
@@ -257,10 +257,7 @@ function setTerminalState(state) {
   terminalModal.classList.add(`state-${state}`);
   terminalModal.setAttribute('aria-hidden', state === 'closed' ? 'true' : 'false');
   if (state === 'maximized') setTimeout(() => terminalInput.focus(), 260);
-  // Any manual drag position only applies to the current docked/maximized
-  // window — switching state (minimize, close, re-maximize) goes back to
-  // that state's normal CSS-driven position instead of reopening wherever
-  // it was last dragged to.
+  
   terminalWindowEl.style.left = '';
   terminalWindowEl.style.top = '';
   terminalWindowEl.style.right = '';
@@ -273,8 +270,6 @@ function closeTerminal() { setTerminalState('closed'); }
 function minimizeTerminal() { setTerminalState('minimized'); }
 function restoreDocked() { setTerminalState('docked'); }
 
-/* ---- drag the window by its titlebar (docked and maximized states only —
-   the minimized state is just a small round button, dragging it isn't useful) ---- */
 (function enableTerminalDrag() {
   let dragging = false;
   let offsetX = 0;
@@ -288,8 +283,7 @@ function restoreDocked() { setTerminalState('docked'); }
     offsetY = e.clientY - rect.top;
     dragging = true;
     terminalWindowEl.classList.add('dragging');
-    // switch from whatever anchor (right/bottom docked, or centered transform
-    // maximized) to an explicit left/top so the pointer can drive it directly
+    
     terminalWindowEl.style.left = `${rect.left}px`;
     terminalWindowEl.style.top = `${rect.top}px`;
     terminalWindowEl.style.right = 'auto';
@@ -349,7 +343,7 @@ document.addEventListener('keydown', (e) => {
 
 document.querySelectorAll('.terminal-quickrow button').forEach((btn) => {
   btn.addEventListener('click', () => {
-    if (pyRepl) return; // don't leak shell commands into an open Python REPL
+    if (pyRepl) return; 
     terminalInput.value = btn.dataset.cmd;
     runCommand(terminalInput.value);
     terminalInput.value = '';
@@ -357,14 +351,9 @@ document.querySelectorAll('.terminal-quickrow button').forEach((btn) => {
   });
 });
 
-// ---- fake-but-stateful filesystem for the code editor ----
-// C "compilation" is faked entirely in-browser by a tiny interpreter (see fakeCompileAndRunC
-// below) — no external compiler API or key needed. It only understands a beginner-level
-// subset of C (declarations, printf, if/for/while, arithmetic) which is plenty for a
-// portfolio demo, but it is not a real compiler.
-let currentDir = '~'; // '~', '~/code', or '~/code/<nested/path>'
-const vfs = {}; // relative-path-from-code-root -> content, e.g. 'main.c' or 'utils/helper.c'
-const vdirs = new Set(); // relative-path-from-code-root of each directory, e.g. 'utils'
+let currentDir = '~'; 
+const vfs = {}; 
+const vdirs = new Set(); 
 let pyodideInstance = null;
 
 function isInsideCode() { return currentDir === '~/code' || currentDir.startsWith('~/code/'); }
@@ -413,7 +402,7 @@ const commands = {
   whoami: () => 'visitor — but you\'re here to learn about Dineth, a Computer Science student.',
   about: () => 'First-year Computer Science undergraduate at the University of Colombo School of Computing (UCSC). Exploring Full-Stack Development, Linux environments, Cloud Engineering, and modern software workflows.',
   skills: () => 'Languages: C, JavaScript, Python, HTML/CSS\nFramworkd & Libraries: React, Node Js, Spring Boot\nDevOps Tools, Databases, Cloud & Version Control, Linux Enviroments.',
-  projects: () => '1. Web GNU Terminal\n2. PulseWave — Web Synthesizer\n3.E-commerce site\n4.DirectDrop — P2P File Tunnel\nType "goto projects" to see the full section.',
+  projects: () => '1. Web GNU Terminal\n2. PulseWave — Web Synthesizer\n3. E-commerce site\n4. DirectDrop — P2P File Tunnel\nType "goto projects" to see the full section.',
   experience: () => 'BSc in Computer Science, University of Colombo School of Computing (2026 — present).\nType "goto experience" for the full timeline.',
   contact: () => 'Email: contact@dinethsilva.com\nType "goto contact" to use the contact form.',
   cv: () => 'CV requests: email contact@dinethsilva.com with the subject "CV request".',
@@ -680,13 +669,6 @@ function runC(filename) {
   terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
-/* =========================================================================
-   Tiny "fake C compiler" — interprets a beginner-level subset of C directly
-   in the browser (declarations, printf, if/for/while, +-*\/%, ++/--, +=...).
-   It is NOT a real compiler: no arrays, pointers, structs, or extra functions.
-   Good enough to make simple class-exercise style programs look genuinely
-   compiled and run, without needing any external API or key.
-   ========================================================================= */
 
 function splitTopLevelArgs(str) {
   const args = [];
@@ -965,9 +947,7 @@ async function enterPythonRepl() {
     return;
   }
 
-  // A real CPython interactive console running inside Pyodide — same compile/exec
-  // semantics as a local `python` REPL (multi-line blocks, auto-printed expression
-  // results, real SyntaxError/traceback text), just with stdout/stderr captured.
+  
   await pyodide.runPythonAsync(
     "import sys\n" +
     "from code import InteractiveConsole\n" +
@@ -1145,9 +1125,7 @@ function openVimEditor(filename) {
   terminalWindowEl.classList.add('vim-active');
   vimEditorWrap.classList.remove('is-typing');
   refreshVimHighlight();
-  // Focus and place the caret at the end synchronously — no setTimeout/RAF
-  // here. Any delayed re-assertion of the caret is a race against the user's
-  // own typing/navigation and is exactly what caused the caret-drift bug.
+  
   vimTextarea.focus();
   const end = vimTextarea.value.length;
   vimTextarea.setSelectionRange(end, end);
@@ -1196,8 +1174,6 @@ if (vimTextarea) {
         return;
       }
       if (e.key === 'Tab') {
-        // default Tab behaviour jumps focus out of the textarea — insert
-        // indentation instead, like a real editor.
         e.preventDefault();
         const start = vimTextarea.selectionStart;
         const end = vimTextarea.selectionEnd;
@@ -1234,16 +1210,6 @@ if (vimTextarea) {
     // normal mode
     e.preventDefault();
     if (e.key === 'i') {
-      // Flipping readOnly on a focused textarea can make some browsers
-      // (this is the actual cause of the "types before the cursor on line 1"
-      // bug — it isn't line-1-specific, it's "wherever the caret was before
-      // pressing i") silently collapse the selection back to position 0.
-      // Capture where the caret actually was *before* the flip, then
-      // re-apply it *synchronously* right after (no setTimeout/RAF — a
-      // delayed re-assertion is what races against the user's own typing).
-      // Since this happens in the same tick as the flip, there's nothing to
-      // race: the caret is corrected before the function returns and before
-      // any keystroke can land.
       const start = vimTextarea.selectionStart;
       const end = vimTextarea.selectionEnd;
       vimState.mode = 'insert';
@@ -1573,4 +1539,3 @@ if (siteFooterEl && 'IntersectionObserver' in window) {
   footerObserver.observe(siteFooterEl);
 }
 
-/* ---------- Init ---------- */
