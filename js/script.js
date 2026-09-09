@@ -1527,6 +1527,37 @@ if (copyEmailBtn) {
   });
 }
 
+/* ---------- Skills filter ---------- */
+const skillsFilterRow = document.getElementById('skillsFilterRow');
+const skillsGrid = document.getElementById('skillsGrid');
+if (skillsFilterRow && skillsGrid) {
+  const skillCards = Array.from(skillsGrid.querySelectorAll('.skill-category-card'));
+  skillsFilterRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.skills-filter-btn');
+    if (!btn) return;
+    skillsFilterRow.querySelectorAll('.skills-filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.skillFilter;
+    skillCards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.skillCategory === filter;
+      card.classList.toggle('is-hidden', !match);
+    });
+  });
+}
+
+const copyEmailHeroBtn = document.getElementById('copyEmailHero');
+if (copyEmailHeroBtn) {
+  const textEl = copyEmailHeroBtn.querySelector('.hero-email-chip-text');
+  copyEmailHeroBtn.addEventListener('click', () => {
+    const email = 'contact@dinethsilva.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const original = textEl.textContent;
+      textEl.innerHTML = `${email} <span class="copy-hint">copied!</span>`;
+      setTimeout(() => { textEl.textContent = original; }, 1500);
+    });
+  });
+}
+
 /* ---------- Footer year ---------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
